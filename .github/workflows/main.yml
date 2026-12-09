@@ -11,12 +11,13 @@ jobs:
           java-version: '17'
       - uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.41.x'
           channel: stable
           cache: true
       - uses: dtolnay/rust-toolchain@stable
       - run: rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android i686-linux-android
       - run: flutter pub get
-      - run: flutter build apk --debug --android-skip-build-dependency-validation
+      - run: flutter build apk --debug
       - uses: actions/upload-artifact@v4
         with:
           name: hark-apk
